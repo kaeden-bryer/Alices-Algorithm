@@ -1,3 +1,4 @@
+import test_cases
 
 def alice_function(n:int, nums: list[int]) -> None:
     nums.sort()
@@ -19,7 +20,6 @@ def sum_array(arr: list[int]) -> int:
     return total
 
 def print_piles(piles: list[list[int]]) -> None:
-    print("\nPrinting piles....")
     print("Pile 1 contents: ", end="")
     print_array(piles[0])
     print("pile1 total: ", sum_array(piles[0]), "\n")
@@ -34,9 +34,11 @@ def print_array(arr: list[int]) -> None:
     print()
 
 def main():
-    arr = [5,6,7,8,9]
-    greedy_piles = alice_function(len(arr), arr)
-    print_piles(greedy_piles)
+    for case in test_cases.test_cases:
+        arr = case
+        greedy_piles = alice_function(len(arr), arr)
+        print_piles(greedy_piles)
+        print("--------------------------------------------------")
 
 
 if __name__ == "__main__":
